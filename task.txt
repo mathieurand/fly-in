@@ -1,0 +1,22 @@
+
+Efa vita:
+    self.valid_config efa azo
+creer les objet
+relier les classe avec leur objet
+
+
+
+(1->Espace sur le avant ":" sur les "key: value")
+(2->Duplication coord)
+3->parse value metadata
+4->connection metadata
+
+
+zone type:
+    ◦ normal – Standard zone with 1 turn movement cost (default)
+    ◦ blocked – Inaccessible zone. Drones must not enter or pass through this zone.
+    Any path using it is invalid.
+    ◦ restricted – A sensitive or dangerous zone. Movement to this zone costs 2
+    turns.
+    ◦ priority – A preferred zone. Movement to this zone costs 1 turn but should
+    be prioritized in pathfinding
