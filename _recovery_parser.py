@@ -101,7 +101,7 @@ class Parse():
 
     def parse_metadata(self, metadata: str, line_no: int, name_hub: str
                        ) -> dict[str, Any]:
-        if not metadata.startswith("[") and not metadata.endswith("]"):
+        if not (metadata.startswith("[") and metadata.endswith("]")):
             msg = f"Invalid format for the {name_hub}'s metadata '{metadata}'"
             raise ParseError(msg, line_no)
         result = dict(self.DEFAULT_METADATA)
@@ -155,7 +155,8 @@ class Parse():
         if len(val) > 3:
             if len(val) == 4:
                 raise ParseError(
-                    f"Invalid value in metadata '{val[3]}'"
+                    f"Invalid value in metadata '{val[3]}'",
+                    line_no
                 )
             else:
                 raise ParseError(
@@ -243,7 +244,7 @@ class Parse():
         parts = value.split(None, 1)
         if len(parts) == 2:
             v, meta = parts
-            if not meta.startswith("[") or not meta.endswith("]"):
+            if not (meta.startswith("[") and meta.endswith("]")):
                 raise ParseError(
                     f"Invalid connection configuration '{meta}'",
                     line_no
