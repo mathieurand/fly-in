@@ -1,0 +1,482 @@
+<mxfile host="65bd71144e">
+    <diagram name="1 - Diagramme de classes" id="p1">
+        <mxGraphModel dx="1604" dy="699" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="p1-0"/>
+                <mxCell id="p1-1" parent="p1-0"/>
+                <mxCell id="p1-3" parent="p1-1" style="text;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ffffff;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Fly-in : diagramme de classes (Python 3.10+, 100% OO, typé mypy, flake8, sans networkx)&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="36" width="1100" x="40" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-4" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&amp;lt;&amp;lt;enum&amp;gt;&amp;gt;&lt;br&gt;ZoneType" vertex="1">
+                    <mxGeometry height="168" width="230" x="40" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-5" parent="p1-4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="NORMAL&lt;br&gt;BLOCKED&lt;br&gt;RESTRICTED&lt;br&gt;PRIORITY" vertex="1">
+                    <mxGeometry height="72" width="230" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-6" parent="p1-4" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="230" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-7" parent="p1-4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ cost -&amp;gt; int   (1,-,2,1)&lt;br&gt;+ is_passable -&amp;gt; bool&lt;br&gt;+ from_str(s) -&amp;gt; ZoneType" vertex="1">
+                    <mxGeometry height="56" width="230" y="113" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-8" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Zone" vertex="1">
+                    <mxGeometry height="218" width="230" x="40" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-9" parent="p1-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- name: str&lt;br&gt;- x: int&lt;br&gt;- y: int&lt;br&gt;- zone_type: ZoneType&lt;br&gt;- max_drones: int = 1&lt;br&gt;- color: str | None&lt;br&gt;- is_start: bool&lt;br&gt;- is_end: bool" vertex="1">
+                    <mxGeometry height="136" width="230" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-10" parent="p1-8" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="230" y="162" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-11" parent="p1-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ capacity -&amp;gt; int  (inf si start/end)&lt;br&gt;+ cost -&amp;gt; int&lt;br&gt;+ is_blocked() -&amp;gt; bool" vertex="1">
+                    <mxGeometry height="56" width="230" y="163" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-12" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Connection" vertex="1">
+                    <mxGeometry height="138" width="230" x="330" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-13" parent="p1-12" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- zone_a: Zone&lt;br&gt;- zone_b: Zone&lt;br&gt;- max_link_capacity: int = 1" vertex="1">
+                    <mxGeometry height="56" width="230" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-14" parent="p1-12" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="230" y="82" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-15" parent="p1-12" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ name -&amp;gt; str  (&#39;a-b&#39;)&lt;br&gt;+ other(zone) -&amp;gt; Zone&lt;br&gt;+ key -&amp;gt; frozenset[str]" vertex="1">
+                    <mxGeometry height="56" width="230" y="83" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-16" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Graph" vertex="1">
+                    <mxGeometry height="186" width="230" x="330" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-17" parent="p1-16" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- zones: dict[str, Zone]&lt;br&gt;- adjacency: dict[str, list[Connection]]&lt;br&gt;- start: Zone&lt;br&gt;- end: Zone" vertex="1">
+                    <mxGeometry height="72" width="230" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-18" parent="p1-16" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="230" y="98" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-19" parent="p1-16" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ add_zone(z)&lt;br&gt;+ add_connection(c)&lt;br&gt;+ neighbors(z) -&amp;gt; list[Zone]&lt;br&gt;+ get_connection(a, b) -&amp;gt; Connection&lt;br&gt;+ is_connected() -&amp;gt; bool  (BFS)" vertex="1">
+                    <mxGeometry height="88" width="230" y="99" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-20" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="MapConfig" vertex="1">
+                    <mxGeometry height="90" width="230" x="40" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-21" parent="p1-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ nb_drones: int&lt;br&gt;+ graph: Graph" vertex="1">
+                    <mxGeometry height="40" width="230" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-22" parent="p1-20" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="230" y="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-23" parent="p1-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="(dataclass)" vertex="1">
+                    <mxGeometry height="24" width="230" y="67" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-24" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="ParseError(Exception)" vertex="1">
+                    <mxGeometry height="90" width="230" x="330" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-25" parent="p1-24" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ line: int&lt;br&gt;+ cause: str" vertex="1">
+                    <mxGeometry height="40" width="230" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-26" parent="p1-24" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="230" y="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-27" parent="p1-24" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ __str__() -&amp;gt; str" vertex="1">
+                    <mxGeometry height="24" width="230" y="67" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-28" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="MapParser" vertex="1">
+                    <mxGeometry height="154" width="230" x="40" y="680" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-29" parent="p1-28" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- path: str" vertex="1">
+                    <mxGeometry height="24" width="230" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-30" parent="p1-28" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="230" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-31" parent="p1-28" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ parse() -&amp;gt; MapConfig&lt;br&gt;- _parse_nb_drones(line)&lt;br&gt;- _parse_zone(line, kind)&lt;br&gt;- _parse_connection(line)&lt;br&gt;- _parse_metadata(raw) -&amp;gt; dict&lt;br&gt;- _validate()  (unicité, positifs...)" vertex="1">
+                    <mxGeometry height="104" width="230" y="51" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-32" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Drone" vertex="1">
+                    <mxGeometry height="202" width="250" x="640" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-33" parent="p1-32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- id: int&lt;br&gt;- position: Zone&lt;br&gt;- state: DroneState&lt;br&gt;- path: list[Zone]&lt;br&gt;- transit: Connection | None&lt;br&gt;- turns_left: int" vertex="1">
+                    <mxGeometry height="104" width="250" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-34" parent="p1-32" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="250" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-35" parent="p1-32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ label -&amp;gt; str  (&#39;D1&#39;)&lt;br&gt;+ next_zone() -&amp;gt; Zone | None&lt;br&gt;+ advance()&lt;br&gt;+ is_delivered() -&amp;gt; bool" vertex="1">
+                    <mxGeometry height="72" width="250" y="131" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-36" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&amp;lt;&amp;lt;enum&amp;gt;&amp;gt;&lt;br&gt;DroneState" vertex="1">
+                    <mxGeometry height="136" width="250" x="640" y="330" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-37" parent="p1-36" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="WAITING&lt;br&gt;MOVING&lt;br&gt;IN_TRANSIT  (vers restricted)&lt;br&gt;DELIVERED" vertex="1">
+                    <mxGeometry height="72" width="250" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-38" parent="p1-36" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="250" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-39" parent="p1-36" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="" vertex="1">
+                    <mxGeometry height="24" width="250" y="113" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-40" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;PathFinder" vertex="1">
+                    <mxGeometry height="88" width="280" x="950" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-41" parent="p1-40" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="" vertex="1">
+                    <mxGeometry height="24" width="280" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-42" parent="p1-40" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="280" y="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-43" parent="p1-40" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ find_paths(graph, nb) -&amp;gt; list[Path]  {abstract}" vertex="1">
+                    <mxGeometry height="24" width="280" y="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-44" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="DijkstraPathFinder" vertex="1">
+                    <mxGeometry height="106" width="280" x="950" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-45" parent="p1-44" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- heap (heapq)" vertex="1">
+                    <mxGeometry height="24" width="280" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-46" parent="p1-44" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="280" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-47" parent="p1-44" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ shortest(graph, a, b) -&amp;gt; Path&lt;br&gt;- _cost(zone) -&amp;gt; int&lt;br&gt;- tie-break: max zones priority" vertex="1">
+                    <mxGeometry height="56" width="280" y="51" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-48" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="FlowPathFinder" vertex="1">
+                    <mxGeometry height="138" width="280" x="950" y="360" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-49" parent="p1-48" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- residual graph&lt;br&gt;- node splitting (in/out)" vertex="1">
+                    <mxGeometry height="40" width="280" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-50" parent="p1-48" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="280" y="66" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-51" parent="p1-48" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ find_paths(graph, nb) -&amp;gt; list[Path]&lt;br&gt;- _edmonds_karp()&lt;br&gt;- _split_nodes()&lt;br&gt;- _decompose_flow() -&amp;gt; list[Path]" vertex="1">
+                    <mxGeometry height="72" width="280" y="67" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-52" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Path" vertex="1">
+                    <mxGeometry height="106" width="280" x="950" y="560" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-53" parent="p1-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- zones: list[Zone]" vertex="1">
+                    <mxGeometry height="24" width="280" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-54" parent="p1-52" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="280" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-55" parent="p1-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ cost -&amp;gt; int&lt;br&gt;+ length -&amp;gt; int&lt;br&gt;+ shares_node(other) -&amp;gt; bool" vertex="1">
+                    <mxGeometry height="56" width="280" y="51" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-56" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Scheduler" vertex="1">
+                    <mxGeometry height="186" width="250" x="640" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-57" parent="p1-56" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- graph: Graph&lt;br&gt;- assignments: dict[Drone, Path]&lt;br&gt;- zone_load: dict[(turn, zone), int]&lt;br&gt;- link_load: dict[(turn, conn), int]" vertex="1">
+                    <mxGeometry height="72" width="250" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-58" parent="p1-56" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="250" y="98" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-59" parent="p1-56" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ assign_paths(drones, paths)&lt;br&gt;+ plan_turn(turn) -&amp;gt; list[Move]&lt;br&gt;- _can_enter(zone, turn) -&amp;gt; bool&lt;br&gt;- _can_use(conn, turn) -&amp;gt; bool&lt;br&gt;- _detect_deadlock() -&amp;gt; bool" vertex="1">
+                    <mxGeometry height="88" width="250" y="99" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-60" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Move" vertex="1">
+                    <mxGeometry height="106" width="250" x="640" y="730" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-61" parent="p1-60" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ drone: Drone&lt;br&gt;+ target: Zone | Connection&lt;br&gt;+ turns: int" vertex="1">
+                    <mxGeometry height="56" width="250" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-62" parent="p1-60" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="250" y="82" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-63" parent="p1-60" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ format() -&amp;gt; str  (&#39;D1-roof1&#39;)" vertex="1">
+                    <mxGeometry height="24" width="250" y="83" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-64" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Simulation" vertex="1">
+                    <mxGeometry height="202" width="280" x="950" y="730" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-65" parent="p1-64" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- graph: Graph&lt;br&gt;- drones: list[Drone]&lt;br&gt;- scheduler: Scheduler&lt;br&gt;- turn: int&lt;br&gt;- history: list[list[Move]]" vertex="1">
+                    <mxGeometry height="88" width="280" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-66" parent="p1-64" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="280" y="114" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-67" parent="p1-64" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ run() -&amp;gt; list[list[Move]]&lt;br&gt;+ step() -&amp;gt; list[Move]&lt;br&gt;+ all_delivered() -&amp;gt; bool&lt;br&gt;- _apply(moves)&lt;br&gt;- _validate_turn(moves)" vertex="1">
+                    <mxGeometry height="88" width="280" y="115" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-68" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;Renderer" vertex="1">
+                    <mxGeometry height="104" width="260" x="1290" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-69" parent="p1-68" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="" vertex="1">
+                    <mxGeometry height="24" width="260" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-70" parent="p1-68" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="260" y="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-71" parent="p1-68" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ render_turn(turn, moves, state)  {abstract}&lt;br&gt;+ render_summary(metrics)  {abstract}" vertex="1">
+                    <mxGeometry height="40" width="260" y="65" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-72" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="TerminalRenderer" vertex="1">
+                    <mxGeometry height="122" width="260" x="1290" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-73" parent="p1-72" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- ANSI colors map" vertex="1">
+                    <mxGeometry height="24" width="260" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-74" parent="p1-72" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="260" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-75" parent="p1-72" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ render_turn(...)&lt;br&gt;+ render_summary(...)&lt;br&gt;- _color(zone) -&amp;gt; str&lt;br&gt;- _draw_map(graph, drones)" vertex="1">
+                    <mxGeometry height="72" width="260" y="51" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-76" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="Metrics" vertex="1">
+                    <mxGeometry height="122" width="260" x="1290" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-77" parent="p1-76" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ total_turns: int&lt;br&gt;+ avg_turns_per_drone: float&lt;br&gt;+ total_path_cost: int&lt;br&gt;+ drones_per_turn: list[int]" vertex="1">
+                    <mxGeometry height="72" width="260" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-78" parent="p1-76" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="260" y="98" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-79" parent="p1-76" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ from_history(history) -&amp;gt; Metrics" vertex="1">
+                    <mxGeometry height="24" width="260" y="99" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-80" parent="p1-1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="FlyInApp (main.py)" vertex="1">
+                    <mxGeometry height="90" width="260" x="1290" y="640" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-81" parent="p1-80" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- map_path: str" vertex="1">
+                    <mxGeometry height="24" width="260" y="26" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-82" parent="p1-80" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" value="" vertex="1">
+                    <mxGeometry height="1" width="260" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-83" parent="p1-80" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ run()  -&amp;gt; parse, solve, simulate, render&lt;br&gt;+ handle errors (try/except)" vertex="1">
+                    <mxGeometry height="40" width="260" y="51" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-84" edge="1" parent="p1-1" source="p1-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-4" value="type">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-85" edge="1" parent="p1-1" source="p1-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=none;startArrow=diamond;startFill=1;startSize=14;" target="p1-8" value="1..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-86" edge="1" parent="p1-1" source="p1-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=none;startArrow=diamond;startFill=1;startSize=14;" target="p1-12" value="0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-87" edge="1" parent="p1-1" source="p1-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-8" value="2">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-88" edge="1" parent="p1-1" source="p1-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-20" value="produit">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-89" edge="1" parent="p1-1" source="p1-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=none;startArrow=diamond;startFill=1;startSize=14;" target="p1-16" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-90" edge="1" parent="p1-1" source="p1-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;dashed=1;endSize=10;" target="p1-24" value="lève">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-91" edge="1" parent="p1-1" source="p1-44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=block;endFill=0;endSize=12;" target="p1-40" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-92" edge="1" parent="p1-1" source="p1-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=block;endFill=0;endSize=12;" target="p1-40" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-93" edge="1" parent="p1-1" source="p1-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-52" value="produit">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-94" edge="1" parent="p1-1" source="p1-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;dashed=1;endSize=10;" target="p1-16" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-95" edge="1" parent="p1-1" source="p1-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-36" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-96" edge="1" parent="p1-1" source="p1-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-8" value="position">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-97" edge="1" parent="p1-1" source="p1-56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-32" value="planifie">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-98" edge="1" parent="p1-1" source="p1-56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-52" value="utilise">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-99" edge="1" parent="p1-1" source="p1-56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-60" value="produit">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-100" edge="1" parent="p1-1" source="p1-64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=none;startArrow=diamond;startFill=1;startSize=14;" target="p1-56" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-101" edge="1" parent="p1-1" source="p1-64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=none;startArrow=diamond;startFill=1;startSize=14;" target="p1-32" value="1..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-102" edge="1" parent="p1-1" source="p1-64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;endSize=10;" target="p1-16" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-103" edge="1" parent="p1-1" source="p1-72" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=block;endFill=0;endSize=12;" target="p1-68" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-104" edge="1" parent="p1-1" source="p1-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;dashed=1;endSize=10;" target="p1-64" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-105" edge="1" parent="p1-1" source="p1-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;dashed=1;endSize=10;" target="p1-28" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-106" edge="1" parent="p1-1" source="p1-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;dashed=1;endSize=10;" target="p1-40" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-107" edge="1" parent="p1-1" source="p1-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;dashed=1;endSize=10;" target="p1-68" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1-108" edge="1" parent="p1-1" source="p1-76" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;dashed=1;endSize=10;" target="p1-64" value="calculé depuis">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="2 - Architecture / flux" id="p2">
+        <mxGraphModel dx="1440" dy="627" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="p2-0"/>
+                <mxCell id="p2-1" parent="p2-0"/>
+                <mxCell id="p2-3" parent="p2-1" style="text;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ffffff;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Pipeline global du programme&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="36" width="600" x="40" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-4" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Fichier map&lt;br&gt;(.txt)" vertex="1">
+                    <mxGeometry height="70" width="130" x="40" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-5" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;MapParser&lt;/b&gt;&lt;br&gt;valide syntaxe, types,&lt;br&gt;capacités, doublons" vertex="1">
+                    <mxGeometry height="90" width="170" x="220" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-6" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Graph&lt;/b&gt;&lt;br&gt;Zones + Connections&lt;br&gt;(liste d&#39;adjacence)" vertex="1">
+                    <mxGeometry height="90" width="170" x="440" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-7" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;PathFinder&lt;/b&gt;&lt;br&gt;Dijkstra + flot max&lt;br&gt;(Edmonds-Karp)" vertex="1">
+                    <mxGeometry height="90" width="170" x="660" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-8" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Scheduler&lt;/b&gt;&lt;br&gt;affecte les drones aux chemins,&lt;br&gt;gère attente et capacités" vertex="1">
+                    <mxGeometry height="90" width="190" x="880" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-9" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Simulation&lt;/b&gt;&lt;br&gt;boucle tour par tour" vertex="1">
+                    <mxGeometry height="90" width="170" x="1120" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-10" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Sortie texte&lt;/b&gt;&lt;br&gt;D1-roof1 D2-corridorA&lt;br&gt;(1 ligne par tour)" vertex="1">
+                    <mxGeometry height="80" width="190" x="1000" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-11" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;TerminalRenderer&lt;/b&gt;&lt;br&gt;couleurs ANSI, carte, drones" vertex="1">
+                    <mxGeometry height="80" width="190" x="1230" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-12" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Metrics&lt;/b&gt;&lt;br&gt;tours totaux, moyenne,&lt;br&gt;coût total" vertex="1">
+                    <mxGeometry height="80" width="190" x="1110" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-13" parent="p2-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;ParseError&lt;/b&gt;&lt;br&gt;ligne + cause, arrêt propre" vertex="1">
+                    <mxGeometry height="70" width="230" x="190" y="300" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-14" edge="1" parent="p2-1" source="p2-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p2-5" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-15" edge="1" parent="p2-1" source="p2-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p2-6" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-16" edge="1" parent="p2-1" source="p2-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p2-7" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-17" edge="1" parent="p2-1" source="p2-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p2-8" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-18" edge="1" parent="p2-1" source="p2-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p2-9" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-19" edge="1" parent="p2-1" source="p2-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p2-10" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-20" edge="1" parent="p2-1" source="p2-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p2-11" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-21" edge="1" parent="p2-1" source="p2-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p2-12" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-22" edge="1" parent="p2-1" source="p2-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=open;dashed=1;endSize=10;" target="p2-13" value="erreur">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-23" parent="p2-1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Règles clés du sujet&lt;/b&gt;&lt;br&gt;- zone: 1 drone max (sauf max_drones)&lt;br&gt;- start/end: capacité illimitée&lt;br&gt;- restricted: 2 tours, pas d&#39;attente sur le lien&lt;br&gt;- blocked: jamais traversé&lt;br&gt;- lien: max_link_capacity&lt;br&gt;- sortir libère la place le même tour" vertex="1">
+                    <mxGeometry height="150" width="420" x="40" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2-24" parent="p2-1" style="shape=note;size=14;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;fontSize=11;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Contraintes projet&lt;/b&gt;&lt;br&gt;- Python 3.10+, flake8, mypy&lt;br&gt;- aucune lib de graphes&lt;br&gt;- Makefile: install, run, debug, clean, lint&lt;br&gt;- README en anglais + usage de l&#39;IA&lt;br&gt;- tests pytest (non rendus)" vertex="1">
+                    <mxGeometry height="150" width="420" x="500" y="420" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram name="3 - Algorithme d&#39;un tour" id="p3">
+        <mxGraphModel dx="1306" dy="790" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="p3-0"/>
+                <mxCell id="p3-1" parent="p3-0"/>
+                <mxCell id="p3-3" parent="p3-1" style="text;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ffffff;fontSize=16;fontStyle=0;align=center;verticalAlign=middle;" value="&lt;b&gt;Simulation.step() : déroulement d&#39;un tour&lt;/b&gt;" vertex="1">
+                    <mxGeometry height="36" width="600" x="40" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-4" parent="p3-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Début du tour t" vertex="1">
+                    <mxGeometry height="40" width="180" x="300" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-5" parent="p3-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Drones en transit (restricted) :&lt;br&gt;arrivée obligatoire à ce tour" vertex="1">
+                    <mxGeometry height="50" width="260" x="260" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-6" parent="p3-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Pour chaque drone restant : récupérer&lt;br&gt;la prochaine zone de son chemin" vertex="1">
+                    <mxGeometry height="50" width="260" x="260" y="210" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-7" parent="p3-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Libérer d&#39;abord les zones&lt;br&gt;des drones qui partent" vertex="1">
+                    <mxGeometry height="50" width="260" x="260" y="290" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-8" parent="p3-1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Zone cible libre ET&lt;br&gt;lien disponible ?" vertex="1">
+                    <mxGeometry height="90" width="180" x="300" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-9" parent="p3-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Le drone avance&lt;br&gt;(si restricted : entre sur le lien, 2 tours)" vertex="1">
+                    <mxGeometry height="60" width="260" x="540" y="385" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-10" parent="p3-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Le drone attend&lt;br&gt;(omis dans la sortie)" vertex="1">
+                    <mxGeometry height="60" width="220" x="20" y="385" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-11" parent="p3-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Tous bloqués sans progrès ?&lt;br&gt;-&gt; détecter deadlock,&lt;br&gt;replanifier / changer de chemin" vertex="1">
+                    <mxGeometry height="60" width="260" x="260" y="500" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-12" parent="p3-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Écrire la ligne du tour&lt;br&gt;D&amp;lt;ID&amp;gt;-&amp;lt;zone ou lien&amp;gt;" vertex="1">
+                    <mxGeometry height="50" width="260" x="260" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-13" parent="p3-1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Tous livrés ?" vertex="1">
+                    <mxGeometry height="80" width="180" x="300" y="670" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-14" parent="p3-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=0;align=center;verticalAlign=middle;" value="Fin + Metrics" vertex="1">
+                    <mxGeometry height="40" width="160" x="560" y="690" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-15" edge="1" parent="p3-1" source="p3-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-5" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-16" edge="1" parent="p3-1" source="p3-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-6" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-17" edge="1" parent="p3-1" source="p3-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-7" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-18" edge="1" parent="p3-1" source="p3-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-8" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-19" edge="1" parent="p3-1" source="p3-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-9" value="oui">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-20" edge="1" parent="p3-1" source="p3-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-10" value="non">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-21" edge="1" parent="p3-1" source="p3-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-11" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-22" edge="1" parent="p3-1" source="p3-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-11" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-23" edge="1" parent="p3-1" source="p3-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-12" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-24" edge="1" parent="p3-1" source="p3-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-13" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-25" edge="1" parent="p3-1" source="p3-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-14" value="oui">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3-26" edge="1" parent="p3-1" source="p3-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=10;endArrow=classic;endSize=10;strokeWidth=2;" target="p3-4" value="non : t+1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -1,10 +1,10 @@
-class Zone():
-    def __init__(self, name, x: int, y: int):
-        self.name = name
-        self.x = x
-        self.y = y
-        self.metadata = {
-            'zone': 'normal',
-            'color': None,
-            'max_drones': 1
-            }
+from dataclasses import dataclass
+from typing import Any
+
+
+@dataclass
+class Zone:
+    name: str
+    x: int
+    y: int
+    metadata: dict[str, Any]
