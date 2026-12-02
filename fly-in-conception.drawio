@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram name="1 - Diagramme de classes" id="p1">
-        <mxGraphModel dx="1604" dy="699" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1560" dy="1118" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="p1-0"/>
                 <mxCell id="p1-1" parent="p1-0"/>
@@ -326,7 +326,7 @@
         </mxGraphModel>
     </diagram>
     <diagram name="2 - Architecture / flux" id="p2">
-        <mxGraphModel dx="1440" dy="627" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1440" dy="1032" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="p2-0"/>
                 <mxCell id="p2-1" parent="p2-0"/>
@@ -400,7 +400,7 @@
         </mxGraphModel>
     </diagram>
     <diagram name="3 - Algorithme d&#39;un tour" id="p3">
-        <mxGraphModel dx="1306" dy="790" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1123" dy="805" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="p3-0"/>
                 <mxCell id="p3-1" parent="p3-0"/>

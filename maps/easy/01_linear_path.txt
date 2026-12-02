@@ -7,5 +7,6 @@ hub: waypoint1 1 0 [color=blue]
 hub: waypoint2 2 0 [color=blue]
 
 connection: start-waypoint1
+connection: start-waypoint2
 connection: waypoint1-waypoint2
 connection: waypoint2-goal
